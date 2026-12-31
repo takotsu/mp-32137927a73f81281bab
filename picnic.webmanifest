@@ -1,0 +1,17 @@
+{
+  "name": "おそらピクニック",
+  "short_name": "おそらピクニック",
+  "lang": "ja",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151b35",
+  "theme_color": "#151b35",
+  "icons": [
+    {
+      "src": "./picnic-180-v37.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
