@@ -1,4 +1,4 @@
-const CACHE='picnic-321379-20'
+const CACHE='picnic-321379-21'
 const release=Number(CACHE.split('-').pop())
 const root=self.registration.scope
 const key=path=>new URL(path,root).href
@@ -11,7 +11,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!file.ok)throw Error('game download')
  const bytes=await file.arrayBuffer()
  const hash=await crypto.subtle.digest('SHA-256',bytes)
- if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='65741d900948559993df2c708947b4b7e3c0f4ded603fccc1a79b66643873056')throw Error('version mismatch')
+ if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='d12a475e3638d7a12993531fdf4b6dfb8a7eefabda2639431edfc736f962167f')throw Error('version mismatch')
  await cache.addAll(assets.filter(x=>x!=='./game.bin').map(path=>new Request(key(path),{cache:'reload'})))
  await cache.put(key('./game.bin'),new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}))
  await self.skipWaiting()
