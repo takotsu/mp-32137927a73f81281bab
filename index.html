@@ -1,16 +1,47 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Motion Picnic</title><style id="picnic-touch">
 html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
 img,svg,video,canvas,a{-webkit-user-drag:none}
-</style><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" sizes="64x64" href="./favicon.png"><meta name="apple-mobile-web-app-title" content="おそらピクニック"><body style="background:#171933;color:white;text-align:center"><p id="msg">準備中…</p><script>
-(async()=>{
-try{
-let k=location.hash.slice(1)||localStorage.getItem('picnic321379')
-if(!k)throw Error()
-let key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt'])
-let data=new Uint8Array(await (await fetch('./game.bin')).arrayBuffer())
-let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
-localStorage.setItem('picnic321379',k)
-document.open();document.write(new TextDecoder().decode(plain));document.close()
-}catch{document.getElementById('msg').textContent='専用QRコードから開いてください'}
-})()
-</script></body></html>
+</style><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" sizes="64x64" href="./favicon.png"><meta name="apple-mobile-web-app-title" content="おそらピクニック"><body style="background:#171933;color:white;text-align:center"><p id="msg">準備中…</p><script>function mountWide23(url,markup){
+ const host=document.createElement('div'),frame=document.createElement('iframe')
+ const fill='position:fixed;inset:0;overflow:hidden;background:#11162e;margin:0;'
+ document.documentElement.style.cssText=fill
+ document.body.style.cssText=fill
+ host.style.cssText='position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden'
+ frame.title='おそらピクニック'
+ frame.setAttribute('allow','camera; autoplay; fullscreen')
+ frame.setAttribute('allowfullscreen','')
+ frame.style.cssText='position:absolute;display:block;border:0;left:50%;top:50%;transform-origin:center;max-width:none;max-height:none'
+ let sign=1,last=''
+ try{if(localStorage.getItem('picnicFlip')==='-1')sign=-1}catch{}
+ function size(){
+  const w=host.clientWidth,h=host.clientHeight
+  if(!w||!h)return
+  const angle=h>w?sign*90:0
+  const key=w+','+h+','+angle
+  if(last===key)return
+  last=key
+  frame.dataset.turn=String(angle)
+  frame.style.width=Math.max(w,h)+'px';frame.style.height=Math.min(w,h)+'px'
+  frame.style.transform='translate(-50%,-50%) rotate('+angle+'deg)'
+  try{frame.contentWindow?.dispatchEvent(new frame.contentWindow.Event('picnicturn'))}catch{}
+ }
+ window.flipWide23=()=>{
+  sign=-sign
+  try{localStorage.setItem('picnicFlip',String(sign))}catch{}
+  size()
+ }
+ document.body.replaceChildren(host)
+ host.append(frame)
+ size()
+ if(window.ResizeObserver)new ResizeObserver(size).observe(host)
+ window.addEventListener('resize',size)
+ window.addEventListener('pageshow',size)
+ if(url){
+  if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
+  frame.src=url
+ }
+ else{
+  const inside=frame.contentDocument
+  inside.open();inside.write(markup);inside.close()
+ }
+};mountWide23("./play.html"+location.hash)</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Motion Picnic</title><style id="picnic-touch">
+html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+img,svg,video,canvas,a{-webkit-user-drag:none}
+</style><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" sizes="64x64" href="./favicon.png"><meta name="apple-mobile-web-app-title" content="おそらピクニック"><body style="background:#171933;color:white;text-align:center"><p id="msg">準備中…</p><script>
+(async()=>{
+try{
+let k=location.hash.slice(1)||localStorage.getItem('picnic321379')
+if(!k)throw Error()
+let key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+let data=new Uint8Array(await (await fetch('./game.bin')).arrayBuffer())
+let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+localStorage.setItem('picnic321379',k)
+document.open();document.write(new TextDecoder().decode(plain));document.close()
+}catch{document.getElementById('msg').textContent='専用QRコードから開いてください'}
+})()
+</script></body></html>

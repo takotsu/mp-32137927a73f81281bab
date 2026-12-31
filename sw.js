@@ -1,8 +1,8 @@
-const CACHE='picnic-321379-22'
+const CACHE='picnic-321379-23'
 const release=Number(CACHE.split('-').pop())
 const root=self.registration.scope
 const key=path=>new URL(path,root).href
-const assets=['./','./apple-touch-icon.png','./favicon.png','./game.bin','./pose.task','./hand.task','./face.tflite','./vision_bundle.mjs','./vision_wasm_internal.js','./vision_wasm_internal.wasm','./vision_wasm_nosimd_internal.js','./vision_wasm_nosimd_internal.wasm']
+const assets=['./','./play.html','./apple-touch-icon.png','./favicon.png','./game.bin','./pose.task','./hand.task','./face.tflite','./vision_bundle.mjs','./vision_wasm_internal.js','./vision_wasm_internal.wasm','./vision_wasm_nosimd_internal.js','./vision_wasm_nosimd_internal.wasm']
 const paths=new Set(assets.map(key))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE)
@@ -11,7 +11,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!file.ok)throw Error('game download')
  const bytes=await file.arrayBuffer()
  const hash=await crypto.subtle.digest('SHA-256',bytes)
- if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='7535b6b33c54c2b988a5488f11cbd97a95f3d5208ea37df4663d642d66e386b5')throw Error('version mismatch')
+ if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='a17f1705dd772e8d344c1f3d257e421c74d854aa0123a1f5e54aa760af4907b8')throw Error('version mismatch')
  await cache.addAll(assets.filter(x=>x!=='./game.bin').map(path=>new Request(key(path),{cache:'reload'})))
  await cache.put(key('./game.bin'),new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}))
  await self.skipWaiting()
