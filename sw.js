@@ -1,4 +1,4 @@
-const CACHE='picnic-321379-69'
+const CACHE='picnic-321379-70'
 const release=Number(CACHE.split('-').pop())
 const root=self.registration.scope
 const key=path=>new URL(path,root).href
@@ -11,12 +11,12 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!file.ok)throw Error('game download')
  const bytes=await file.arrayBuffer()
  const hash=await crypto.subtle.digest('SHA-256',bytes)
- if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='0d62aeaf866e7962735a529a39a8d91f732b5d2f98f41f9297030410192d8e6d')throw Error('version mismatch')
+ if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='e58a73901b4fa6a2ce3311d8683b04ea92e21dc8327ba4c41897d276af8c0ad7')throw Error('version mismatch')
  const cardFile=await fetch(key('./cards69.bin')+'?v='+release,{cache:'no-store'})
  if(!cardFile.ok)throw Error('cards download')
  const cardBytes=await cardFile.arrayBuffer()
  const cardHash=await crypto.subtle.digest('SHA-256',cardBytes)
- if(Array.from(new Uint8Array(cardHash),v=>v.toString(16).padStart(2,'0')).join('')!=='03c23bc315e780080cb9522946b8f5baa0ce42e668ac9c081ade414bbdece279')throw Error('cards mismatch')
+ if(Array.from(new Uint8Array(cardHash),v=>v.toString(16).padStart(2,'0')).join('')!=='c725d526a772ea82ac7718e264435073326fae45aa77a5f9b704b93909620a91')throw Error('cards mismatch')
  await cache.put(key('./cards69.bin'),new Response(cardBytes,{headers:{'Content-Type':'application/octet-stream'}}))
  await cache.addAll(assets.filter(x=>x!=='./game.bin'&&x!=='./cards69.bin').map(path=>new Request(key(path),{cache:'reload'})))
  await cache.put(key('./game.bin'),new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}))
