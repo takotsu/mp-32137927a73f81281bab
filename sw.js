@@ -1,4 +1,4 @@
-const CACHE='picnic-321379-64'
+const CACHE='picnic-321379-65'
 const release=Number(CACHE.split('-').pop())
 const root=self.registration.scope
 const key=path=>new URL(path,root).href
