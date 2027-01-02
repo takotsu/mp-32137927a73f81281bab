@@ -11,7 +11,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!file.ok)throw Error('game download')
  const bytes=await file.arrayBuffer()
  const hash=await crypto.subtle.digest('SHA-256',bytes)
- if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='18d2c86fc77db7445b2e98a60a2f29f6bc9cc3924f5bc81a65ef34475e479b18')throw Error('version mismatch')
+ if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='87f5c31c2225134176beaf53b6d1ce21525783178d0f14535f3ccaf949087e8c')throw Error('version mismatch')
  await cache.addAll(assets.filter(x=>x!=='./game.bin').map(path=>new Request(key(path),{cache:'reload'})))
  await cache.put(key('./game.bin'),new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}))
  await self.skipWaiting()
