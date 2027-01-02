@@ -1,8 +1,8 @@
-const CACHE='picnic-321379-68'
+const CACHE='picnic-321379-69'
 const release=Number(CACHE.split('-').pop())
 const root=self.registration.scope
 const key=path=>new URL(path,root).href
-const assets=['./','./home.html','./play.html','./picnic-180-v37.png','./picnic.webmanifest','./apple-touch-icon.png','./favicon.png','./game.bin','./field66.js','./pose.task','./hand.task','./face.tflite','./vision_bundle.mjs','./vision_wasm_internal.js','./vision_wasm_internal.wasm','./vision_wasm_nosimd_internal.js','./vision_wasm_nosimd_internal.wasm']
+const assets=['./','./home.html','./play.html','./picnic-180-v37.png','./picnic.webmanifest','./apple-touch-icon.png','./favicon.png','./game.bin','./field66.js','./cards69.bin','./pose.task','./hand.task','./face.tflite','./vision_bundle.mjs','./vision_wasm_internal.js','./vision_wasm_internal.wasm','./vision_wasm_nosimd_internal.js','./vision_wasm_nosimd_internal.wasm']
 const paths=new Set(assets.map(key))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE)
@@ -11,8 +11,14 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  if(!file.ok)throw Error('game download')
  const bytes=await file.arrayBuffer()
  const hash=await crypto.subtle.digest('SHA-256',bytes)
- if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='2c9859e601475a6a4a563f8fa26ec9a6375a6364709e1c6c64c37684cf531f66')throw Error('version mismatch')
- await cache.addAll(assets.filter(x=>x!=='./game.bin').map(path=>new Request(key(path),{cache:'reload'})))
+ if(Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!=='0d62aeaf866e7962735a529a39a8d91f732b5d2f98f41f9297030410192d8e6d')throw Error('version mismatch')
+ const cardFile=await fetch(key('./cards69.bin')+'?v='+release,{cache:'no-store'})
+ if(!cardFile.ok)throw Error('cards download')
+ const cardBytes=await cardFile.arrayBuffer()
+ const cardHash=await crypto.subtle.digest('SHA-256',cardBytes)
+ if(Array.from(new Uint8Array(cardHash),v=>v.toString(16).padStart(2,'0')).join('')!=='03c23bc315e780080cb9522946b8f5baa0ce42e668ac9c081ade414bbdece279')throw Error('cards mismatch')
+ await cache.put(key('./cards69.bin'),new Response(cardBytes,{headers:{'Content-Type':'application/octet-stream'}}))
+ await cache.addAll(assets.filter(x=>x!=='./game.bin'&&x!=='./cards69.bin').map(path=>new Request(key(path),{cache:'reload'})))
  await cache.put(key('./game.bin'),new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}}))
  await self.skipWaiting()
 })()))
